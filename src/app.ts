@@ -1,10 +1,15 @@
+
 import express from "express";
 import globalErrorHandler from "./middleware/globalErrorHandler";
+import authRoutes from "./modules/auth/auth.route";
 
 const app = express();
 
 // Middleware
 app.use(express.json());
+
+// Auth Routes
+app.use("/api/v1/auth", authRoutes);
 
 // Test route
 app.get("/", (_req, res) => {
