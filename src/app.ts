@@ -1,4 +1,5 @@
 import express from "express";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 const app = express();
 
@@ -10,8 +11,11 @@ app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
     message: "Welcome to EventHive API",
-    data: null
+    data: null,
   });
 });
+
+// Global Error Handler (must be last)
+app.use(globalErrorHandler);
 
 export default app;
