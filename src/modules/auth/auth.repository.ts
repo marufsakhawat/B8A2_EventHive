@@ -10,7 +10,12 @@ export const findUserByEmail = async (email: string) => {
     [email]
   );
 
-  return result.rows[0];
+  return result.rows[0]
+    ? {
+        ...result.rows[0],
+        id: Number(result.rows[0].id),
+      }
+    : undefined;
 };
 
 // Create new user
@@ -27,5 +32,8 @@ export const createUser = async (
     [name, email, hashedPassword, role]
   );
 
-  return result.rows[0];
+  return {
+    ...result.rows[0],
+    id: Number(result.rows[0].id),
+  };
 };
